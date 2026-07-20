@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wealth Statement Reconciliation</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+<style>:root{--navy:#0f2743;--navy2:#163a5f;--teal:#0e7c7b;--teal-light:#e6f5f4;--yellow:#fff8d6;--yellow-border:#e8d477;--bg:#f4f6f8;--card:#ffffff;--border:#e1e6ea;--text:#1f2b38;--muted:#6b7785;--green:#1a7f4b;--green-bg:#e7f6ee;--amber:#a8641a;--amber-bg:#fdf1e3}*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text)}header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:20px 24px}header h1{margin:0;font-size:20px;font-weight:600}header p{margin:4px 0 0;font-size:13px;color:#c8d6e5}.wrap{max-width:1180px;margin:0 auto;padding:0 20px 60px}.toprow{display:flex;gap:14px;flex-wrap:wrap;margin:18px 0}.toprow .field{flex:1;min-width:180px}label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px;font-weight:600;text-transform:uppercase;letter-spacing:.03em}input[type=text],input[type=number]{width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:6px;font-size:14px;background:#fff;box-sizing:border-box;min-width:0}input.yellow{background:var(--yellow);border-color:var(--yellow-border)}input.yellow:focus{outline:2px solid var(--teal);background:#fffdf0}input[readonly]{background:#f0f2f4;color:var(--muted)}input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}input[type=number]{-moz-appearance:textfield;appearance:textfield}.summary{position:sticky;top:0;z-index:10;background:#fff;border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin:18px 0;box-shadow:0 2px 10px rgba(15,39,67,.06)}.summary-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.summary-item .label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;font-weight:600}.summary-item .value{font-size:19px;font-weight:700;margin-top:2px}.status-pill{display:inline-block;padding:4px 12px;border-radius:20px;font-size:13px;font-weight:600;margin-top:2px}.status-ok{background:var(--green-bg);color:var(--green)}.status-warn{background:var(--amber-bg);color:var(--amber)}.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px}@media (max-width:820px){.cards{grid-template-columns:1fr}.summary-grid{grid-template-columns:1fr 1fr}}.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px 18px;box-shadow:0 1px 3px rgba(0,0,0,.03)}.card.full{grid-column:1/-1}.card h2{font-size:14px;margin:0 0 2px;color:var(--navy);font-weight:700}.card .sub{font-size:11.5px;color:var(--muted);margin-bottom:10px}table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}th{text-align:left;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.02em;padding:6px 6px;border-bottom:1px solid var(--border);overflow:hidden}td{padding:4px 5px;border-bottom:1px solid #f0f2f4;vertical-align:middle}td.desc{width:auto;overflow-wrap:break-word}td.val{width:120px}td.del{width:30px;text-align:center;padding:4px 0}tr.total td{font-weight:700;border-top:2px solid var(--navy2);border-bottom:none;padding-top:8px}tr.total td.desc{color:var(--navy)}.section-label{font-size:11.5px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:.03em;margin:14px 0 4px}.section-label:first-child{margin-top:0}.subtotal-row td{font-style:italic;color:var(--muted);border-top:1px dashed var(--border)}input.code-input{font-size:11.5px;padding:6px 6px;color:var(--navy2);font-weight:600}input.desc-input{font-size:12.5px;padding:6px 8px}.del-btn{background:none;border:none;color:#b3261e;cursor:pointer;font-size:15px;line-height:1;padding:4px 6px;border-radius:5px}.del-btn:hover{background:#fdecea}.btn-add{background:var(--teal-light);color:var(--teal);border:1px dashed #9dd0cf;border-radius:7px;padding:7px 12px;font-size:12.5px;font-weight:600;cursor:pointer;margin-top:10px;width:100%}.btn-add:hover{background:#d8efee}.note{font-size:12px;color:var(--muted);background:#f7f9fa;border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin-top:16px;line-height:1.5}.actions{display:flex;gap:10px;margin:20px 0;flex-wrap:wrap}button{border:none;border-radius:7px;padding:9px 16px;font-size:13px;font-weight:600;cursor:pointer}.btn-primary{background:var(--teal);color:#fff}.btn-primary:hover{background:#0c6a69}.btn-secondary{background:#fff;color:var(--navy);border:1px solid var(--border)}.btn-secondary:hover{background:#f0f2f4}.btn-danger{background:#fff;color:#b3261e;border:1px solid #f1c9c6}.btn-danger:hover{background:#fdecea}footer{text-align:center;font-size:11.5px;color:var(--muted);padding:20px}.print-only{display:none}.print-only h2{font-size:14px;color:var(--navy);margin:18px 0 6px}.print-only table{width:100%;border-collapse:collapse;font-size:12px;table-layout:auto;margin-bottom:6px}.print-only th{text-align:left;font-size:10.5px;color:var(--muted);text-transform:uppercase;padding:5px 6px;border-bottom:1px solid #ccc}.print-only td{padding:4px 6px;border-bottom:1px solid #eee;vertical-align:top;word-break:break-word}.print-only td.pcode{white-space:nowrap;color:var(--muted);width:60px}.print-only td.pval{text-align:right;width:110px;white-space:nowrap}.print-only tr.ptotal td{font-weight:700;border-top:2px solid var(--navy2);border-bottom:none}.print-only .psummary{border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin-bottom:10px}.print-only .psummary div{margin:3px 0;font-size:12.5px}@media print{.actions,.note,.btn-add,.del-btn,.summary,.toprow,.cards{display:none}.print-only{display:block}}</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap" style="padding:0;">
+    <h1>Wealth Statement Reconciliation</h1>
+    <p>Personal tax return worksheet — based on your Excel wealth reconciliation format (FBR IRIS codes)</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="toprow">
+    <div class="field">
+      <label>Tax Year</label>
+      <input type="text" id="taxYear" placeholder="e.g. 2025-26">
+    </div>
+    <div class="field">
+      <label>Status</label>
+      <input type="text" id="status" placeholder="e.g. Salaried / Business / AOP">
+    </div>
+    <div class="field">
+      <label>Previous Year Assets (Rs)</label>
+      <input type="number" id="prevAssets" class="yellow" value="100">
+    </div>
+  </div>
+
+  <div class="summary">
+    <div class="summary-grid">
+      <div class="summary-item">
+        <div class="label">Prev Assets + Income</div>
+        <div class="value" id="sumLeft">0</div>
+      </div>
+      <div class="summary-item">
+        <div class="label">Assets + Expenses − Liabilities/Tax</div>
+        <div class="value" id="sumRight">0</div>
+      </div>
+      <div class="summary-item">
+        <div class="label">Difference</div>
+        <div class="value" id="sumDiff">0</div>
+      </div>
+      <div class="summary-item">
+        <div class="label">Status</div>
+        <div class="value"><span class="status-pill" id="sumSuggestion">—</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cards">
+
+    <div class="card">
+      <h2>Income This Year</h2>
+      <div class="sub">116 — wealth statement — reconciliation of net assets</div>
+      <table>
+        <colgroup><col style="width:64px"><col><col style="width:120px"><col style="width:30px"></colgroup>
+        <thead><tr><th>Code</th><th>Description</th><th style="text-align:right;">Value (Rs)</th><th></th></tr></thead>
+        <tbody id="incomeBody"></tbody>
+        <tfoot><tr class="total"><td></td><td class="desc">Total Income</td><td class="val" id="incomeTotal" style="text-align:right;">0</td><td></td></tr></tfoot>
+      </table>
+      <button class="btn-add" onclick="addRow('income')">+ Add income item</button>
+    </div>
+
+    <div class="card">
+      <h2>Assets This Year</h2>
+      <div class="sub">116 — wealth statement — personal assets</div>
+      <table>
+        <colgroup><col style="width:64px"><col><col style="width:120px"><col style="width:30px"></colgroup>
+        <thead><tr><th>Code</th><th>Description</th><th style="text-align:right;">Value (Rs)</th><th></th></tr></thead>
+        <tbody id="assetsBody"></tbody>
+        <tfoot><tr class="total"><td></td><td class="desc">Total Assets</td><td class="val" id="assetsTotal" style="text-align:right;">0</td><td></td></tr></tfoot>
+      </table>
+      <button class="btn-add" onclick="addRow('assets')">+ Add asset item</button>
+    </div>
+
+    <div class="card">
+      <h2>Expenses This Year</h2>
+      <div class="sub">116 — wealth statement — personal expenses</div>
+      <table>
+        <colgroup><col style="width:64px"><col><col style="width:120px"><col style="width:30px"></colgroup>
+        <thead><tr><th>Code</th><th>Description</th><th style="text-align:right;">Value (Rs)</th><th></th></tr></thead>
+        <tbody id="expensesBody"></tbody>
+        <tfoot>
+          <tr class="total"><td></td><td class="desc">Total Expenses</td><td class="val" id="expensesTotal" style="text-align:right;">0</td><td></td></tr>
+          <tr class="subtotal-row"><td></td><td class="desc">Net personal expenses − family contribution</td><td class="val" id="netExpenses" style="text-align:right;">0</td><td></td></tr>
+        </tfoot>
+      </table>
+      <button class="btn-add" onclick="addRow('expenses')">+ Add expense item</button>
+    </div>
+
+    <div class="card">
+      <h2>Liabilities / Accounts Payable</h2>
+      <div class="sub">Used in reconciliation as a deduction from assets + expenses</div>
+      <table>
+        <colgroup><col style="width:64px"><col><col style="width:120px"><col style="width:30px"></colgroup>
+        <thead><tr><th>Code</th><th>Description</th><th style="text-align:right;">Value (Rs)</th><th></th></tr></thead>
+        <tbody id="liabilitiesBody"></tbody>
+        <tfoot><tr class="total"><td></td><td class="desc">Total Liabilities</td><td class="val" id="liabilitiesTotal" style="text-align:right;">0</td><td></td></tr></tfoot>
+      </table>
+      <button class="btn-add" onclick="addRow('liabilities')">+ Add liability item</button>
+    </div>
+
+    <div class="card full">
+      <h2>Tax Chargeable / Payments</h2>
+      <div class="sub">Adjustable Tax and Final / Fixed / Minimum Tax — enter as filed with employer / withholding agents</div>
+
+      <div class="section-label">Adjustable Tax</div>
+      <table>
+        <colgroup><col style="width:70px"><col><col style="width:110px"><col style="width:110px"><col style="width:110px"><col style="width:30px"></colgroup>
+        <thead><tr><th>Code</th><th>Description</th><th style="text-align:right;">Receipts Value</th><th style="text-align:right;">Tax Collected</th><th style="text-align:right;">Tax Chargeable</th><th></th></tr></thead>
+        <tbody id="adjTaxBody"></tbody>
+      </table>
+      <button class="btn-add" onclick="addRow('adjTax')">+ Add adjustable tax item</button>
+
+      <div class="section-label" style="margin-top:18px;">Final / Fixed / Minimum Tax</div>
+      <table>
+        <colgroup><col style="width:70px"><col><col style="width:110px"><col style="width:110px"><col style="width:110px"><col style="width:30px"></colgroup>
+        <thead><tr><th>Code</th><th>Description</th><th style="text-align:right;">Receipts Value</th><th style="text-align:right;">Tax Collected</th><th style="text-align:right;">Tax Chargeable</th><th></th></tr></thead>
+        <tbody id="finalTaxBody"></tbody>
+      </table>
+      <button class="btn-add" onclick="addRow('finalTax')">+ Add final/fixed tax item</button>
+
+      <table style="margin-top:14px;">
+        <colgroup><col style="width:70px"><col><col style="width:110px"><col style="width:110px"><col style="width:110px"><col style="width:30px"></colgroup>
+        <tfoot>
+          <tr class="total">
+            <td></td><td class="desc">Total</td>
+            <td class="val" id="taxReceiptsTotal" style="text-align:right;">0</td>
+            <td class="val" id="taxCollectedTotal" style="text-align:right;">0</td>
+            <td class="val" id="taxChargeableTotal" style="text-align:right;">0</td>
+            <td></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+  </div>
+
+  <div id="printView" class="print-only"></div>
+
+  <div class="actions">
+    <button class="btn-primary" onclick="exportExcel()">Export Excel (.xlsx)</button>
+    <button class="btn-secondary" onclick="saveData()">Save</button>
+    <button class="btn-secondary" onclick="exportJSON()">Export JSON (backup)</button>
+    <button class="btn-secondary" onclick="document.getElementById('importFile').click()">Import JSON</button>
+    <button class="btn-secondary" onclick="window.print()">Print / Save PDF</button>
+    <button class="btn-danger" onclick="resetData()">Reset to Sample</button>
+    <input type="file" id="importFile" accept="application/json" style="display:none" onchange="importJSON(event)">
+  </div>
+
+  <div class="note">
+    Every field is editable, including codes and descriptions — use "+ Add" under any table to add a new line item (e.g. a
+    new income/expense/asset code) that will be included in the totals and the reconciliation automatically. Amount fields
+    are highlighted yellow, as in your original sheet. This worksheet reconciles:
+    <em>Previous Yr Assets + Income This Yr = Current Assets + Expenses − Liabilities</em>.
+    "Export Excel" downloads a single-sheet .xlsx laid out like your original workbook — the same side-by-side Income /
+    Assets / Expenses / Tax &amp; Liabilities blocks with codes, yellow input cells, and live SUM/IF formulas — sized to
+    however many rows you've added. Print / Save PDF uses a wrapped, non-clipped layout so long descriptions show in full.
+    Data also auto-saves in this browser (Save button) — nothing is sent anywhere.
+  </div>
+
+  <footer>Personal wealth statement worksheet — for preparation only, not a substitute for the official IRIS filing.</footer>
+</div>
+
+<script>const SAMPLE={taxYear:"",status:"",prevAssets:100,income:[{code:"7035",desc:"Inheritance",val:0},{code:"7037",desc:"Gift",val:10},{code:"7038",desc:"Gain on disposal of assets (excl. capital gain on immovable property)",val:0},{code:"7048",desc:"Others",val:0},{code:"7031",desc:"Income declared as per return for the year",val:10},{code:"7032",desc:"Income exempt from tax for the year",val:0},{code:"7036",desc:"Inheritance",val:0},{code:"7048",desc:"Others",val:50},{code:"7088",desc:"Contribution in expenses by family members",val:0}],assets:[{code:"7002",desc:"Commercial / residential property",val:120},{code:"7006",desc:"Investment — non-business certificate / deposit",val:0},{code:"",desc:"Stock / share / unit / deposit / fund etc.",val:20},{code:"7006",desc:"Investment — non-business certificate / deposit",val:0},{code:"",desc:"Stock / share / unit / deposit / fund etc.",val:0},{code:"7006",desc:"Investment — non-business certificate / deposit",val:0},{code:"",desc:"Stock / share / unit / deposit / fund etc.",val:0},{code:"7008",desc:"Motor vehicle (non-business)",val:0},{code:"7009",desc:"Precious possession",val:0},{code:"7012",desc:"Cash (non-business)",val:0},{code:"7013",desc:"Any other asset",val:0},{code:"7014",desc:"Assets in others' name",val:0},{code:"7001",desc:"Agricultural property",val:0}],expenses:[{code:"7051",desc:"Rent",val:0},{code:"7055",desc:"Vehicle running / maintenance",val:50},{code:"7056",desc:"Travelling",val:0},{code:"7058",desc:"Electricity",val:0},{code:"7059",desc:"Water",val:0},{code:"7060",desc:"Gas",val:0},{code:"7061",desc:"Telephone",val:0},{code:"7070",desc:"Medical",val:0},{code:"7071",desc:"Educational",val:0},{code:"7072",desc:"Club",val:0},{code:"7073",desc:"Functions / gatherings",val:0},{code:"7076",desc:"Donation, zakat, annuity, insurance, etc.",val:0},{code:"7087",desc:"Other personal / household expenses",val:0},{code:"7091",desc:"Gift",val:0},{code:"7098",desc:"Others",val:0}],liabilities:[{code:"7021",desc:"Loan",val:20},{code:"7021",desc:"Deferred taxes",val:0},{code:"7021",desc:"Taxes",val:0}],adjTax:[{code:"64020004",desc:"Salary of employees U/S 149",r:0,c:0,g:0},{code:"64040005",desc:"Profit on debt U/S 151 @ 15%",r:0,c:0,g:0},{code:"64130003",desc:"Private vehicle tax u/s 234",r:0,c:0,g:0},{code:"64150002",desc:"Cell phone bill u/s 236(1)(a)",r:0,c:0,g:0}],finalTax:[{code:"64030055",desc:"Dividend u/s 150 @ 15% — Stocks",r:0,c:0,g:0},{code:"64230052",desc:"Profit on debt on national saving certificates — RIC",r:0,c:0,g:0},{code:"64310056",desc:"Profit on debt u/s 7B (amount not exceeding 5 Mn) — PIB",r:0,c:0,g:0},{code:"",desc:"Others",r:0,c:0,g:0}]},SECTIONS={income:{tbodyId:"incomeBody",totalId:"incomeTotal",cols:[{key:"val",label:"Value (Rs)"}]},assets:{tbodyId:"assetsBody",totalId:"assetsTotal",cols:[{key:"val",label:"Value (Rs)"}]},expenses:{tbodyId:"expensesBody",totalId:"expensesTotal",cols:[{key:"val",label:"Value (Rs)"}]},liabilities:{tbodyId:"liabilitiesBody",totalId:"liabilitiesTotal",cols:[{key:"val",label:"Value (Rs)"}]},adjTax:{tbodyId:"adjTaxBody",totalId:null,cols:[{key:"r",label:"Receipts Value"},{key:"c",label:"Tax Collected"},{key:"g",label:"Tax Chargeable"}]},finalTax:{tbodyId:"finalTaxBody",totalId:null,cols:[{key:"r",label:"Receipts Value"},{key:"c",label:"Tax Collected"},{key:"g",label:"Tax Chargeable"}]}};let data=JSON.parse(JSON.stringify(SAMPLE));function fmt(e){return(e=Math.round(100*(e+Number.EPSILON))/100).toLocaleString("en-PK")}function blankItem(e){const t={code:"",desc:""};return SECTIONS[e].cols.forEach(e=>t[e.key]=0),t}function buildRows(e){const t=SECTIONS[e],a=data[e],s=document.getElementById(t.tbodyId);s.innerHTML="",a.forEach((a,o)=>{const l=document.createElement("tr");let n=`<td><input type="text" class="code-input" value="${escapeAttr(a.code||"")}" placeholder="code" oninput="updateField('${e}',${o},'code',this.value)"></td>`;n+=`<td class="desc"><input type="text" class="desc-input" value="${escapeAttr(a.desc||"")}" placeholder="description" oninput="updateField('${e}',${o},'desc',this.value)"></td>`,t.cols.forEach(t=>{n+=`<td class="val"><input type="number" class="yellow" style="text-align:right" value="${a[t.key]}" oninput="updateVal('${e}',${o},'${t.key}',this.value)"></td>`}),n+=`<td class="del"><button class="del-btn" title="Remove row" onclick="deleteRow('${e}',${o})">✕</button></td>`,l.innerHTML=n,s.appendChild(l)})}function escapeAttr(e){return String(e).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}function updateVal(e,t,a,s){data[e][t][a]=parseFloat(s)||0,recalc()}function updateField(e,t,a,s){data[e][t][a]=s}function addRow(e){data[e].push(blankItem(e)),buildRows(e),recalc();const t=document.getElementById(SECTIONS[e].tbodyId).lastElementChild;if(t){const e=t.querySelector(".desc-input");e&&e.focus()}}function deleteRow(e,t){data[e].splice(t,1),buildRows(e),recalc()}function render(){document.getElementById("taxYear").value=data.taxYear||"",document.getElementById("status").value=data.status||"",document.getElementById("prevAssets").value=data.prevAssets,Object.keys(SECTIONS).forEach(buildRows),recalc()}function sum(e,t){return e.reduce((e,a)=>e+(parseFloat(a[t])||0),0)}function recalc(){data.taxYear=document.getElementById("taxYear").value,data.status=document.getElementById("status").value,data.prevAssets=parseFloat(document.getElementById("prevAssets").value)||0;const e=sum(data.income,"val"),t=sum(data.assets,"val"),a=sum(data.expenses,"val"),s=sum(data.liabilities,"val"),o=data.income.find(e=>"7088"===e.code),l=o&&parseFloat(o.val)||0,n=sum(data.adjTax,"r"),c=sum(data.adjTax,"c"),d=sum(data.adjTax,"g"),i=n+sum(data.finalTax,"r"),r=c+sum(data.finalTax,"c"),u=d+sum(data.finalTax,"g"),m=r+s;document.getElementById("incomeTotal").textContent=fmt(e),document.getElementById("assetsTotal").textContent=fmt(t),document.getElementById("expensesTotal").textContent=fmt(a),document.getElementById("netExpenses").textContent=fmt(a-l),document.getElementById("liabilitiesTotal").textContent=fmt(s),document.getElementById("taxReceiptsTotal").textContent=fmt(i),document.getElementById("taxCollectedTotal").textContent=fmt(r),document.getElementById("taxChargeableTotal").textContent=fmt(u);const f=data.prevAssets+e,p=t+a-m,x=p-f;document.getElementById("sumLeft").textContent="Rs "+fmt(f),document.getElementById("sumRight").textContent="Rs "+fmt(p),document.getElementById("sumDiff").textContent="Rs "+fmt(x);const g=document.getElementById("sumSuggestion");Math.abs(x)<.005?(g.textContent="Reconciled",g.className="status-pill status-ok"):x<0?(g.textContent="Decrease income/liabilities or increase exp/assets",g.className="status-pill status-warn"):(g.textContent="Increase income/liabilities or decrease exp/assets",g.className="status-pill status-warn"),buildPrintView({incomeTotal:e,assetsTotal:t,expensesTotal:a,liabilitiesTotal:s,contribution:l,taxReceiptsTotal:i,taxCollectedTotal:r,taxChargeableTotal:u,left:f,right:p,diff:x,suggestion:g.textContent})}function esc(e){return String(e||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}function printSectionTable(e,t){const a=SECTIONS[t],s=data[t];let o=`<h2>${esc(e)}</h2><table><thead><tr><th>Code</th><th>Description</th>`;return a.cols.forEach(e=>o+=`<th style="text-align:right;">${esc(e.label)}</th>`),o+="</tr></thead><tbody>",s.forEach(e=>{o+=`<tr><td class="pcode">${esc(e.code)}</td><td>${esc(e.desc)}</td>`,a.cols.forEach(t=>o+=`<td class="pval">${fmt(parseFloat(e[t.key])||0)}</td>`),o+="</tr>"}),o+='<tr class="ptotal"><td></td><td>Total</td>',a.cols.forEach(e=>o+=`<td class="pval">${fmt(sum(s,e.key))}</td>`),o+="</tr></tbody></table>",o}function buildPrintView(e){const t=document.getElementById("printView");if(!t)return;let a="";a+='<h2 style="margin-top:0;">Wealth Statement Reconciliation</h2>',a+='<div class="psummary">',a+=`<div><strong>Tax Year:</strong> ${esc(data.taxYear||"—")} &nbsp;&nbsp; <strong>Status:</strong> ${esc(data.status||"—")} &nbsp;&nbsp; <strong>Previous Yr Assets:</strong> Rs ${fmt(data.prevAssets)}</div>`,a+=`<div><strong>Prev Assets + Income:</strong> Rs ${fmt(e.left)} &nbsp;&nbsp; <strong>Assets + Expenses − Liabilities/Tax:</strong> Rs ${fmt(e.right)}</div>`,a+=`<div><strong>Difference:</strong> Rs ${fmt(e.diff)} &nbsp;&nbsp; <strong>Status:</strong> ${esc(e.suggestion)}</div>`,a+="</div>",a+=printSectionTable("Income This Year","income"),a+=printSectionTable("Assets This Year","assets"),a+=printSectionTable("Expenses This Year","expenses"),a+=`<div class="psummary"><div>Net personal expenses − family contribution: <strong>Rs ${fmt(e.expensesTotal-e.contribution)}</strong></div></div>`,a+=printSectionTable("Liabilities / Accounts Payable","liabilities"),a+=printSectionTable("Tax Chargeable / Payments — Adjustable Tax","adjTax"),a+=printSectionTable("Tax Chargeable / Payments — Final / Fixed / Minimum Tax","finalTax"),t.innerHTML=a}function saveData(){localStorage.setItem("wealthStatementData",JSON.stringify(data)),alert("Saved to this browser.")}function exportJSON(){const e=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),t=document.createElement("a");t.href=URL.createObjectURL(e),t.download="wealth-statement-"+(data.taxYear||"data")+".json",t.click()}function importJSON(e){const t=e.target.files[0];if(!t)return;const a=new FileReader;a.onload=e=>{try{const t=JSON.parse(e.target.result);data=Object.assign(JSON.parse(JSON.stringify(SAMPLE)),t),Object.keys(SECTIONS).forEach(e=>{Array.isArray(data[e])||(data[e]=[])}),render()}catch(e){alert("Invalid file")}},a.readAsText(t)}function resetData(){confirm("Reset all values back to the sample data? This removes any rows you added.")&&(data=JSON.parse(JSON.stringify(SAMPLE)),render())}const XCOL={incomeIdx:7,incomeDesc:8,incomeCode:9,incomeVal:10,assetsIdx:14,assetsDesc:15,assetsCode:16,assetsVal:17,expensesIdx:22,expensesDesc:23,expensesCode:24,expensesVal:25,taxIdx:31,taxDesc:32,taxCode:33,taxCol1:34,taxCol2:35,taxCol3:36};async function exportExcel(){if("undefined"==typeof ExcelJS)return void alert('Excel export library did not load (no internet connection?). Use "Export JSON" instead, or try again once online.');recalc();const e=new ExcelJS.Workbook;e.creator="Wealth Statement Worksheet";const t=e.addWorksheet("itax sheet - pub"),a="FF0F2743",s={bold:!0,size:13,color:{argb:a}},o={type:"pattern",pattern:"solid",fgColor:{argb:"FF0F2743"}},l={bold:!0,color:{argb:"FFFFFFFF"},size:11},n={type:"pattern",pattern:"solid",fgColor:{argb:"FFE6F5F4"}},c={bold:!0,color:{argb:a},size:10},d={type:"pattern",pattern:"solid",fgColor:{argb:"FFFFF8D6"}},i={bold:!0};function r(e,a,s,o={}){const l=t.getCell(e,a);return l.value=s,o.font&&(l.font=o.font),o.fill&&(l.fill=o.fill),o.align&&(l.alignment=o.align),o.format&&(l.numFmt=o.format),l}function u(e,a,s,n){t.mergeCells(e,a,e,s),r(e,a,n,{font:l,fill:o,align:{horizontal:"center",vertical:"middle"}});for(let l=a;l<=s;l++)t.getCell(e,l).fill=o}function m(e,a,s,o,l,m,f){u(3,s,m,e),r(4,s,"#",{font:c,fill:n}),r(4,o,"Description",{font:c,fill:n}),r(4,l,"Code",{font:c,fill:n}),r(4,m,f,{font:c,fill:n,align:{horizontal:"right"}});let p=5;a.forEach((e,a)=>{r(p,s,a+1),r(p,o,e.desc||""),t.getCell(p,o).alignment={wrapText:!0},r(p,l,e.code||""),r(p,m,parseFloat(e.val)||0,{fill:d,format:"#,##0",align:{horizontal:"right"}}),p++});const x=p,g=t.getColumn(m).letter;return r(x,o,"Total",{font:i}),0===a.length?r(x,m,0,{font:i,format:"#,##0",align:{horizontal:"right"}}):r(x,m,{formula:`SUM(${g}5:${g}${p-1})`},{font:i,format:"#,##0",align:{horizontal:"right"}}),{dataStart:5,dataEnd:Math.max(5,p-1),totalRow:x,colLetter:g}}t.mergeCells(1,2,1,36),r(1,2,"Previous Yr Assets + Income This Yr = Current Assets + Expenses – Liabilities",{font:s}),r(3,2,"Tax Year",{font:c}),r(3,3,data.taxYear||""),r(4,2,"Status",{font:c}),r(4,3,data.status||""),r(5,2,"Previous Yr Assets",{font:c}),r(5,3,data.prevAssets,{fill:d,format:"#,##0"});const f=m("INCOME THIS YEAR",data.income,XCOL.incomeIdx,XCOL.incomeDesc,XCOL.incomeCode,XCOL.incomeVal,"Value (Rs)"),p=m("ASSETS THIS YEAR",data.assets,XCOL.assetsIdx,XCOL.assetsDesc,XCOL.assetsCode,XCOL.assetsVal,"Value (Rs)"),x=m("EXPENSES THIS YEAR",data.expenses,XCOL.expensesIdx,XCOL.expensesDesc,XCOL.expensesCode,XCOL.expensesVal,"Value (Rs)");let g=3;function C(e,a,s){u(g,XCOL.taxIdx,XCOL.taxCol3,e),g++,r(g,XCOL.taxIdx,"#",{font:c,fill:n}),r(g,XCOL.taxDesc,"Description",{font:c,fill:n}),r(g,XCOL.taxCode,"Code",{font:c,fill:n}),s.forEach(e=>r(g,e.col,e.label,{font:c,fill:n,align:{horizontal:"right"}})),g++;const o=g;a.forEach((e,a)=>{r(g,XCOL.taxIdx,a+1),r(g,XCOL.taxDesc,e.desc||""),t.getCell(g,XCOL.taxDesc).alignment={wrapText:!0},r(g,XCOL.taxCode,e.code||""),s.forEach(t=>r(g,t.col,parseFloat(e[t.key])||0,{fill:d,format:"#,##0",align:{horizontal:"right"}})),g++});const l=Math.max(o,g-1);r(g,XCOL.taxDesc,"Total",{font:i});const m=s.map(e=>{const s=t.getColumn(e.col).letter;return 0===a.length?r(g,e.col,0,{font:i,format:"#,##0",align:{horizontal:"right"}}):r(g,e.col,{formula:`SUM(${s}${o}:${s}${l})`},{font:i,format:"#,##0",align:{horizontal:"right"}}),{col:e.col,letter:s,dataStart:o,dataEnd:l}});return g+=2,{dataStart:o,dataEnd:l,colInfos:m}}u(g,XCOL.taxIdx,XCOL.taxCol3,"TAX CHARGEABLE / PAYMENTS"),g++;const b=C("Adjustable Tax",data.adjTax,[{col:XCOL.taxCol1,key:"r",label:"Receipts Value"},{col:XCOL.taxCol2,key:"c",label:"Tax Collected"},{col:XCOL.taxCol3,key:"g",label:"Tax Chargeable"}]),h=C("Final / Fixed / Minimum Tax",data.finalTax,[{col:XCOL.taxCol1,key:"r",label:"Receipts Value"},{col:XCOL.taxCol2,key:"c",label:"Tax Collected"},{col:XCOL.taxCol3,key:"g",label:"Tax Chargeable"}]),v=C("Liabilities / Accounts Payable",data.liabilities,[{col:XCOL.taxCol2,key:"val",label:"Value (Rs)"}]),y=Math.max(f.totalRow,p.totalRow,x.totalRow,g)+2,E=f.colLetter,S=p.colLetter,T=x.colLetter,I=data.income.findIndex(e=>"7088"===e.code),O=I>=0?`${E}${f.dataStart+I}`:null,L=t.getColumn(XCOL.taxCol2).letter,$=`${L}${b.dataStart}:${L}${b.dataEnd}`,R=`${L}${h.dataStart}:${L}${h.dataEnd}`,X=`${L}${v.dataStart}:${L}${v.dataEnd}`;r(y,2,"RECONCILIATION SUMMARY",{font:{bold:!0,color:{argb:a},size:12}}),r(y+1,2,"Prev Yr Assets + Income This Yr",{font:c}),r(y+1,4,{formula:`C5+${E}${f.totalRow}`},{font:i,format:"#,##0"}),r(y+2,2,"Assets This Yr + Expenses – Liabilities/Tax",{font:c}),r(y+2,4,{formula:`${S}${p.totalRow}+${T}${x.totalRow}-(SUM(${$})+SUM(${R})+SUM(${X}))`},{font:i,format:"#,##0"}),r(y+3,2,"Difference",{font:c}),r(y+3,4,{formula:`D${y+2}-D${y+1}`},{font:i,format:"#,##0"}),r(y+4,2,"Status",{font:c}),r(y+4,4,{formula:`IF(D${y+3}=0,"Reconciled",IF(D${y+3}<0,"Decrease income/liabilities or increase exp/assets","Increase income/liabilities or decrease exp/assets"))`}),O&&(r(y+5,2,"Net Personal Expenses (Expenses − Family Contribution)",{font:c}),r(y+5,4,{formula:`${T}${x.totalRow}-${O}`},{format:"#,##0"})),t.getColumn(2).width=26,t.getColumn(3).width=14,[XCOL.incomeDesc,XCOL.assetsDesc,XCOL.expensesDesc,XCOL.taxDesc].forEach(e=>t.getColumn(e).width=34),[XCOL.incomeCode,XCOL.assetsCode,XCOL.expensesCode,XCOL.taxCode].forEach(e=>t.getColumn(e).width=12),[XCOL.incomeVal,XCOL.assetsVal,XCOL.expensesVal,XCOL.taxCol1,XCOL.taxCol2,XCOL.taxCol3].forEach(e=>t.getColumn(e).width=15),[XCOL.incomeIdx,XCOL.assetsIdx,XCOL.expensesIdx,XCOL.taxIdx].forEach(e=>t.getColumn(e).width=5);const A=await e.xlsx.writeBuffer(),w=new Blob([A],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}),F=document.createElement("a");F.href=URL.createObjectURL(w),F.download="wealth-statement-"+(data.taxYear||"export")+".xlsx",F.click()}const saved=localStorage.getItem("wealthStatementData");if(saved)try{const e=JSON.parse(saved);data=Object.assign(JSON.parse(JSON.stringify(SAMPLE)),e),Object.keys(SECTIONS).forEach(e=>{Array.isArray(data[e])||(data[e]=[])})}catch(e){data=JSON.parse(JSON.stringify(SAMPLE))}document.getElementById("taxYear").addEventListener("input",recalc),document.getElementById("status").addEventListener("input",recalc),document.getElementById("prevAssets").addEventListener("input",recalc),render();</script>
+
+</body>
+</html>
